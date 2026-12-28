@@ -310,16 +310,19 @@
             Naye Windows PC par <b>SwipeCastPro_Setup.exe</b> download karke 1 click mein install karein — koi ZIP extract ya script run nahi karni padegi. Desktop icon double-click karte hi aapke phone se automatic connect ho jayega.
           </p>
           <div class="dl-actions">
-            <a class="btn btn-white" href="/SwipeCastPro_Setup.exe" download="SwipeCastPro_Setup.exe">
-              ⬇ Download Windows App (.exe)
+            <a class="btn btn-white" href="/SwipeCastPro_PC.zip" download="SwipeCastPro_PC.zip">
+              📦 Download Windows Bundle (.zip — Recommended)
             </a>
             <a class="btn btn-glass" href="/apk/SwipeCast.apk" download="SwipeCast.apk">
               📱 Download Android APK (v2.6)
             </a>
-            <a class="btn btn-soft" href="/SwipeCastPro_PC.zip" download="SwipeCastPro_PC.zip">
-              📦 Portable ZIP
+            <a class="btn btn-soft" href="/SwipeCastPro_Setup.exe" download="SwipeCastPro_Setup.exe">
+              ⬇ Setup EXE (.exe)
             </a>
           </div>
+          <p style="margin:6px 0 0;font-size:0.8rem;color:#fbbf24;">
+            Note: Chrome unsigned <b>.exe</b> ko block kare toh download bar mein <b>&gt; &rarr; Download suspicious file</b> click karein, ya <b>Windows Bundle (.zip)</b> / neeche wala <b>Win+R / PowerShell command</b> use karein.
+          </p>
         </div>
 
         <div class="dock">
@@ -417,13 +420,25 @@
       </div>
     </section>
 
+    <section class="card" style="margin-bottom:18px;">
+      <span class="eyebrow">Zero-Warning Instant PC Installer (PowerShell)</span>
+      <h3 style="margin:0 0 8px;font-size:1.12rem;">Browser Download Warning Se Bachne Ke Liye (Win + R / PowerShell)</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:0.88rem;line-height:1.55;">
+        Kyunki <code style="color:#fff">SwipeCastPro_Setup.exe</code> ek free unsigned open-source installer hai, Chrome aur Windows Defender unknown `.exe` par warning dikha sakte hain. Yeh 1-line command copy karke <b>Win + R</b> ya <b>PowerShell</b> mein chalayein — seedha download + install ho jayega:
+      </p>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(10,11,16,0.85);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:12px 14px;">
+        <code id="psCmd" style="flex:1;min-width:240px;font-family:Consolas,monospace;font-size:0.78rem;color:#6ee7b7;word-break:break-all;">powershell -NoProfile -ExecutionPolicy Bypass -Command "$d=Join-Path $env:LOCALAPPDATA 'SwipeCastPro';New-Item -ItemType Directory -Force $d|Out-Null;$z=Join-Path $env:TEMP 'SwipeCastPro_PC.zip';Invoke-WebRequest 'https://swipe-cast.vercel.app/SwipeCastPro_PC.zip' -OutFile $z -UseBasicParsing;Expand-Archive $z $d -Force;Start-Process (Join-Path $d 'Setup_Here.bat')"</code>
+        <button id="copyPsBtn" type="button" class="btn btn-white" style="padding:10px 18px;font-size:0.84rem;" onclick="copyPsInstaller()">Copy Command</button>
+      </div>
+    </section>
+
     <section class="card">
       <span class="eyebrow">3-Step Quick Setup</span>
       <div class="steps-card">
         <div class="step">
           <div class="step-n">STEP 01</div>
           <h4>PC Par Installer Run Karein</h4>
-          <p>Upar se <b>Download Windows App (.exe)</b> click karein aur open karke 1 click mein install complete karein.</p>
+          <p>Upar se <b>Download Windows Bundle (.zip)</b> extract karke <b>Setup_Here.bat</b> chalayein (ya <code>.exe</code> par Chrome mein <code>&gt;</code> &rarr; Keep karein).</p>
         </div>
         <div class="step">
           <div class="step-n">STEP 02</div>
@@ -444,6 +459,14 @@
   </div>
 
   <script>
+    function copyPsInstaller() {
+      var txt = document.getElementById("psCmd").textContent;
+      navigator.clipboard.writeText(txt).then(function () {
+        var b = document.getElementById("copyPsBtn");
+        b.textContent = "Copied!";
+        setTimeout(function () { b.textContent = "Copy Command"; }, 1800);
+      });
+    }
     (function () {
       var ua = navigator.userAgent || "";
       if (/Android/i.test(ua)) {

@@ -32,6 +32,13 @@
       ]
     },
     {
+      "source": "/install.ps1",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=120" }
+      ]
+    },
+    {
       "source": "/apk/SwipeCast.apk",
       "headers": [
         { "key": "Content-Type", "value": "application/vnd.android.package-archive" },

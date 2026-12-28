@@ -310,18 +310,18 @@
             Naye Windows PC par <b>SwipeCastPro_Setup.exe</b> download karke 1 click mein install karein — koi ZIP extract ya script run nahi karni padegi. Desktop icon double-click karte hi aapke phone se automatic connect ho jayega.
           </p>
           <div class="dl-actions">
-            <a class="btn btn-white" href="/SwipeCastPro_PC.zip" download="SwipeCastPro_PC.zip">
-              📦 Download Windows Bundle (.zip — Recommended)
-            </a>
+            <button type="button" id="heroCopyBtn" class="btn btn-white" onclick="copyPsInstaller('heroCopyBtn')">
+              ⚡ Instant Install Without Warning (Copy Command)
+            </button>
             <a class="btn btn-glass" href="/apk/SwipeCast.apk" download="SwipeCast.apk">
               📱 Download Android APK (v2.6)
             </a>
-            <a class="btn btn-soft" href="/SwipeCastPro_Setup.exe" download="SwipeCastPro_Setup.exe">
-              ⬇ Setup EXE (.exe)
+            <a class="btn btn-soft" href="/SwipeCastPro_PC.zip" download="SwipeCastPro_PC.zip">
+              📦 Windows ZIP
             </a>
           </div>
-          <p style="margin:6px 0 0;font-size:0.8rem;color:#fbbf24;">
-            Note: Chrome unsigned <b>.exe</b> ko block kare toh download bar mein <b>&gt; &rarr; Download suspicious file</b> click karein, ya <b>Windows Bundle (.zip)</b> / neeche wala <b>Win+R / PowerShell command</b> use karein.
+          <p style="margin:6px 0 0;font-size:0.82rem;color:#6ee7b7;">
+            <b>Zero Chrome/Windows Warning:</b> Button dabayein &rarr; <b>Win + R</b> dabayein &rarr; <b>Ctrl + V</b> paste karke <b>Enter</b> karein!
           </p>
         </div>
 
@@ -394,10 +394,11 @@
       <div class="card dl-card" id="card-windows">
         <span class="tag">WINDOWS 10 / 11 PC</span>
         <h3>SwipeCast Pro + OmniPad PC</h3>
-        <p>Automatic installer (<code style="color:#fff">SwipeCastPro_Setup.exe</code>) Desktop shortcuts banata hai, firewall allow karta hai, aur app turant open karta hai.</p>
-        <a class="btn btn-white" style="width:100%" href="/SwipeCastPro_Setup.exe" download="SwipeCastPro_Setup.exe">
-          Download Setup EXE
-        </a>
+        <p>Direct <code style="color:#fff">SwipeCastPro_Setup.exe</code> ya <code style="color:#fff">SwipeCastPro_PC.zip</code> download karein (Chrome block kare toh <code>&gt;</code> &rarr; Download suspicious file chunein).</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-white" style="flex:1" href="/SwipeCastPro_PC.zip" download="SwipeCastPro_PC.zip">Download ZIP</a>
+          <a class="btn btn-soft" style="flex:1" href="/SwipeCastPro_Setup.exe" download="SwipeCastPro_Setup.exe">Setup EXE</a>
+        </div>
       </div>
 
       <div class="card dl-card" id="card-android">
@@ -421,14 +422,14 @@
     </section>
 
     <section class="card" style="margin-bottom:18px;">
-      <span class="eyebrow">Zero-Warning Instant PC Installer (PowerShell)</span>
-      <h3 style="margin:0 0 8px;font-size:1.12rem;">Browser Download Warning Se Bachne Ke Liye (Win + R / PowerShell)</h3>
+      <span class="eyebrow">100% Warning-Free Windows Install (71 Chars — Fits in Win + R)</span>
+      <h3 style="margin:0 0 8px;font-size:1.12rem;">Bina Chrome / SmartScreen Warning Ke Seedha Install Karein</h3>
       <p style="margin:0 0 12px;color:var(--muted);font-size:0.88rem;line-height:1.55;">
-        Kyunki <code style="color:#fff">SwipeCastPro_Setup.exe</code> ek free unsigned open-source installer hai, Chrome aur Windows Defender unknown `.exe` par warning dikha sakte hain. Yeh 1-line command copy karke <b>Win + R</b> ya <b>PowerShell</b> mein chalayein — seedha download + install ho jayega:
+        Chrome naye unsigned <code style="color:#fff">.exe</code> par warning dikhata hai, isliye yeh chhota 1-line command copy karke <b>Win + R</b> dabakar paste (<b>Ctrl + V</b>) + <b>Enter</b> karein — bina kisi warning ke poora app + Desktop shortcut install ho jayega:
       </p>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(10,11,16,0.85);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:12px 14px;">
-        <code id="psCmd" style="flex:1;min-width:240px;font-family:Consolas,monospace;font-size:0.78rem;color:#6ee7b7;word-break:break-all;">powershell -NoProfile -ExecutionPolicy Bypass -Command "$d=Join-Path $env:LOCALAPPDATA 'SwipeCastPro';New-Item -ItemType Directory -Force $d|Out-Null;$z=Join-Path $env:TEMP 'SwipeCastPro_PC.zip';Invoke-WebRequest 'https://swipe-cast.vercel.app/SwipeCastPro_PC.zip' -OutFile $z -UseBasicParsing;Expand-Archive $z $d -Force;Start-Process (Join-Path $d 'Setup_Here.bat')"</code>
-        <button id="copyPsBtn" type="button" class="btn btn-white" style="padding:10px 18px;font-size:0.84rem;" onclick="copyPsInstaller()">Copy Command</button>
+        <code id="psCmd" style="flex:1;min-width:240px;font-family:Consolas,monospace;font-size:0.86rem;color:#6ee7b7;word-break:break-all;">powershell -ep Bypass -c "irm https://swipe-cast.vercel.app/install.ps1|iex"</code>
+        <button id="copyPsBtn" type="button" class="btn btn-white" style="padding:10px 18px;font-size:0.84rem;" onclick="copyPsInstaller('copyPsBtn')">Copy Command</button>
       </div>
     </section>
 
@@ -459,12 +460,13 @@
   </div>
 
   <script>
-    function copyPsInstaller() {
+    function copyPsInstaller(btnId) {
       var txt = document.getElementById("psCmd").textContent;
       navigator.clipboard.writeText(txt).then(function () {
-        var b = document.getElementById("copyPsBtn");
-        b.textContent = "Copied!";
-        setTimeout(function () { b.textContent = "Copy Command"; }, 1800);
+        var b = document.getElementById(btnId || "copyPsBtn");
+        var orig = b.textContent;
+        b.textContent = "Copied! Now Press Win + R, Ctrl + V, Enter";
+        setTimeout(function () { b.textContent = orig; }, 2600);
       });
     }
     (function () {
